@@ -26,5 +26,15 @@ export class Usuarios {
     );
 
   }
+  // Enviamos los datos para iniciar sesión
+  iniciarSesion(usuario: string, contrasena: string) {
 
+    const headers = {
+      usuario: encodeURIComponent(usuario.trim()),
+      contrasena: encodeURIComponent(contrasena)
+    };
+
+    return this.http.get<any>(this.url + '/login', { headers });
+
+  }
 }

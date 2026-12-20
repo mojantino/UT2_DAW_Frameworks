@@ -81,7 +81,22 @@ this.usuarios.registrarUsuario(
 
   } else {
 
-    alert('Formulario de inicio de sesión preparado');
+    // Comprobamos los datos del inicio de sesión
+this.usuarios.iniciarSesion(this.usuario, this.contrasena).subscribe({
+
+  next: (datos) => {
+    alert('Bienvenido ' + datos.usuario);
+  },
+
+  error: (error) => {
+    if (error.status === 401) {
+      alert('Usuario o contraseña incorrectos');
+    } else {
+      alert('Error al conectar con el servidor');
+    }
+  }
+
+});
 
   }
 

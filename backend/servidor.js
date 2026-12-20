@@ -81,6 +81,31 @@ async function iniciarServidor() {
           }
 
       });
+      // Buscamos al usuario para iniciar sesión
+      app.get('/login', async (req, res) => {
+
+          const usuario = decodeURIComponent(req.get('usuario') || '');
+          const contrasena = decodeURIComponent(req.get('contrasena') || '');
+
+          // Buscamos al usuario en MongoDB
+          const datos = await db.collection('usuarios').findOne({ usuario });
+
+          // Comprobamos que exista y que la contraseña coincida
+          if (!datos || !await bcrypt.compare(contrasena, datos.contrasena)) {
+              return res.status(401).json({
+                  mensaje: 'Usuario o contraseña incorrectos'
+              });
+          }
+
+          // Devolvemos los datos necesarios
+          res.set('Cache-Control', 'no-store');
+          res.json({
+              usuario: datos.usuario,
+              tipo: datos.tipo,
+              equipo: datos.equipo
+          });
+
+      });
         app.listen(puerto, () => {
             console.log('Servidor funcionando en el puerto ' + puerto);
         });
