@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
 export class Partidos {
-  url = 'http://localhost:3000';
+  url = location.port === '4200' ? 'http://localhost:3000/api' : '/api';
 
   constructor(private http: HttpClient) {}
 

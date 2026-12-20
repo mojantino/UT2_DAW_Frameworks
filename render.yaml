@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: liga-deportiva-marius
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node backend/servidor.js
+    healthCheckPath: /api/equipos
+    envVars:
+      - key: NODE_VERSION
+        value: "26.x"
+      - key: DB_NAME
+        value: LigaDeportiva
+      - key: MONGO_URI
+        sync: false
+      - key: SESION
+        generateValue: true

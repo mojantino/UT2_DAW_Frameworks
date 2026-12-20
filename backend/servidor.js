@@ -5,14 +5,16 @@ const conectarBD = require('./conexion');
 const bcrypt = require('bcryptjs');
 // Creamos el servidor
 const app = express();
-const puerto = process.env.PORT;
+const puerto = process.env.PORT || 3000;
+const path = require('path');
+const web = path.join(__dirname, '../dist/liga-deportiva/browser');
 const session = require('express-session');
 const { ObjectId } = require('mongodb');
 // Los horarios del instituto se guardan en hora peninsular.
 process.env.TZ = 'Europe/Madrid';
-// Permitimos la comunicación con Angular y el uso de JSON
-// Permitimos que Angular utilice la sesión
-app.use(cors({
+// En Render, Angular y la API comparten el mismo dominio.
+if (process.env.RENDER) app.set('trust proxy', 1);
+else app.use(cors({
     origin: 'http://localhost:4200',
     credentials: true
 }));
@@ -21,7 +23,8 @@ app.use(cors({
 app.use(session({
     secret: process.env.SESION,
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    cookie: { httpOnly: true, sameSite: 'lax', secure: !!process.env.RENDER }
 }));
 app.use(express.json());
 
@@ -36,13 +39,13 @@ async function iniciarServidor() {
           { unique: true }
       );
       // El desplegable usa los equipos que hay en la liga.
-      app.get('/equipos', async (req, res) => {
+      app.get('/api/equipos', async (req, res) => {
           const nombres = await db.collection('equipos').distinct('nombre');
           res.json(nombres);
       });
 
       // Recibimos los datos del formulario de registro
-      app.post('/registro', async (req, res) => {
+      app.post('/api/registro', async (req, res) => {
 
           try {
 
@@ -106,7 +109,7 @@ async function iniciarServidor() {
 
       });
       // Buscamos al usuario para iniciar sesión
-      app.get('/login', async (req, res) => {
+      app.get('/api/login', async (req, res) => {
 
           const usuario = decodeURIComponent(req.get('usuario') || '');
           const contrasena = decodeURIComponent(req.get('contrasena') || '');
@@ -148,7 +151,7 @@ async function iniciarServidor() {
         const partidos = db.collection('partidos');
 
         // Usamos el nombre de la sesión para buscar los partidos del árbitro.
-        app.get('/partidos/arbitro', async (req, res) => {
+        app.get('/api/partidos/arbitro', async (req, res) => {
             const usuario = req.session.usuario;
             if (!usuario || usuario.tipo !== 'árbitro') {
                 return res.status(403).json({ mensaje: 'Inicia sesión como árbitro para ver tus partidos.' });
@@ -161,7 +164,7 @@ async function iniciarServidor() {
         });
 
         // El equipo sale de la sesión, aunque se cambie la dirección del navegador.
-        app.get('/partidos/usuario', async (req, res) => {
+        app.get('/api/partidos/usuario', async (req, res) => {
             const usuario = req.session.usuario;
             if (!usuario || usuario.tipo !== 'normal' || !usuario.equipo) {
                 return res.status(403).json({ mensaje: 'Inicia sesión con una cuenta de jugador.' });
@@ -177,7 +180,7 @@ async function iniciarServidor() {
         });
 
         // Cada capitán ve su propuesta y los partidos de su equipo.
-        app.get('/partidos/capitan', async (req, res) => {
+        app.get('/api/partidos/capitan', async (req, res) => {
             const usuario = req.session.usuario;
             if (!usuario || usuario.tipo !== 'capitán' || !usuario.equipo) {
                 return res.status(403).json({ mensaje: 'Inicia sesión como capitán.' });
@@ -198,7 +201,7 @@ async function iniciarServidor() {
             res.json({ equipo, partidos: lista });
         });
 
-        app.post('/partidos/resultado', async (req, res) => {
+        app.post('/api/partidos/resultado', async (req, res) => {
             const usuario = req.session.usuario;
             if (!usuario || usuario.tipo !== 'capitán' || !usuario.equipo) {
                 return res.status(403).json({ mensaje: 'Solo pueden enviar resultados los capitanes.' });
@@ -246,7 +249,7 @@ async function iniciarServidor() {
         });
 
         // Cargamos las listas del formulario y el calendario.
-        app.get('/administrador', comprobarAdmin, async (req, res) => {
+        app.get('/api/administrador', comprobarAdmin, async (req, res) => {
             const equipos = await db.collection('equipos').find().toArray();
             const arbitros = await db.collection('usuarios').distinct('usuario', { tipo: 'árbitro' });
             const calendario = await partidos.find().sort({ fecha: 1 }).toArray();
@@ -255,7 +258,7 @@ async function iniciarServidor() {
         });
 
         // El mismo formulario sirve para crear y editar.
-        app.post('/partidos', comprobarAdmin, async (req, res) => {
+        app.post('/api/partidos', comprobarAdmin, async (req, res) => {
             const { _id, deporte, local, visitante, arbitro, fecha, ubicacion, resultado = '' } = req.body || {};
             const campos = [deporte, local, visitante, arbitro, fecha, ubicacion];
 
@@ -324,13 +327,19 @@ async function iniciarServidor() {
             res.json({ mensaje: 'Partido modificado correctamente' });
         });
 
-        app.listen(puerto, () => {
+        // Al recargar una página, Angular vuelve a resolver su ruta.
+        app.use('/api', (req, res) => res.status(404).json({ mensaje: 'Ruta no encontrada' }));
+        app.use(express.static(web));
+        app.get('/{*ruta}', (req, res) => res.sendFile(path.join(web, 'index.html')));
+
+        app.listen(puerto, '0.0.0.0', () => {
             console.log('Servidor funcionando en el puerto ' + puerto);
         });
 
     } catch (error) {
         console.log('Error al conectar con MongoDB');
-        console.log(error.message);
+        console.log(error.name, error.code);
+        process.exitCode = 1;
     }
 }
 

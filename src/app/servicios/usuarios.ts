@@ -7,8 +7,8 @@ import { HttpClient } from '@angular/common/http';
 
 export class Usuarios {
 
-  // Dirección de nuestro servidor
-  url = 'http://localhost:3000';
+  // En desarrollo usamos dos puertos. En Render basta con la ruta.
+  url = location.port === '4200' ? 'http://localhost:3000/api' : '/api';
 
   constructor(private http: HttpClient) {}
 
