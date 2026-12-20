@@ -12,6 +12,10 @@ export class Usuarios {
 
   constructor(private http: HttpClient) {}
 
+  obtenerEquipos() {
+    return this.http.get<string[]>(this.url + '/equipos');
+  }
+
   // Enviamos los datos del registro al servidor
   registrarUsuario(usuario: string, contrasena: string, equipo: string) {
 

@@ -12,6 +12,10 @@ export class Partidos {
     return this.http.get<any[]>(this.url + '/partidos/arbitro', { withCredentials: true });
   }
 
+  obtenerPartidosUsuario() {
+    return this.http.get<any>(this.url + '/partidos/usuario', { withCredentials: true });
+  }
+
   obtenerDatos() {
     return this.http.get<any>(this.url + '/administrador', { withCredentials: true });
   }

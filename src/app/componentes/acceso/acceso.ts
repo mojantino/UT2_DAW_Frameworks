@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Usuarios } from '../../servicios/usuarios';
 import { Router } from '@angular/router';
 @Component({
@@ -8,7 +8,8 @@ import { Router } from '@angular/router';
   templateUrl: './acceso.html',
 })
 export class Acceso {
-  constructor(private usuarios: Usuarios, private router: Router) {}
+  constructor(private usuarios: Usuarios, private router: Router, private cambios: ChangeDetectorRef) {}
+  equipos: string[] = [];
   // Creamos nuestras dos variables  para el inicio de sesion
   usuario="";
   contrasena=""
@@ -22,6 +23,16 @@ registro = false;
 // Cambiamos entre inicio de sesión y registro
 cambiarFormulario() {
   this.registro = !this.registro;
+  // Solo necesitamos los equipos al crear una cuenta.
+  if (this.registro) {
+    this.usuarios.obtenerEquipos().subscribe({
+      next: nombres => {
+        this.equipos = nombres;
+        this.cambios.markForCheck();
+      },
+      error: () => alert('No se pudieron cargar los equipos')
+    });
+  }
 }
 // Comprobamos los datos antes de enviar el formulario
 enviarFormulario() {

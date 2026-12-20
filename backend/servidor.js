@@ -33,6 +33,12 @@ async function iniciarServidor() {
           { usuario: 1 },
           { unique: true }
       );
+      // El desplegable usa los equipos que hay en la liga.
+      app.get('/equipos', async (req, res) => {
+          const nombres = await db.collection('equipos').distinct('nombre');
+          res.json(nombres);
+      });
+
       // Recibimos los datos del formulario de registro
       app.post('/registro', async (req, res) => {
 
@@ -50,6 +56,10 @@ async function iniciarServidor() {
                   return res.status(400).json({
                       mensaje: 'Todos los campos son obligatorios'
                   });
+              }
+
+              if (!await db.collection('equipos').findOne({ nombre: equipo })) {
+                  return res.status(400).json({ mensaje: 'Selecciona un equipo de la liga' });
               }
 
               // Comprobamos la longitud de la contraseña
@@ -145,6 +155,22 @@ async function iniciarServidor() {
             const lista = await partidos.find({ arbitro: usuario.usuario }).sort({ fecha: 1 }).toArray();
             res.set('Cache-Control', 'no-store');
             res.json(lista);
+        });
+
+        // El equipo sale de la sesión, aunque se cambie la dirección del navegador.
+        app.get('/partidos/usuario', async (req, res) => {
+            const usuario = req.session.usuario;
+            if (!usuario || usuario.tipo !== 'normal' || !usuario.equipo) {
+                return res.status(403).json({ mensaje: 'Inicia sesión con una cuenta de jugador.' });
+            }
+
+            const equipo = usuario.equipo;
+            const lista = await partidos.find({
+                $or: [{ local: equipo }, { visitante: equipo }]
+            }).sort({ fecha: 1 }).toArray();
+
+            res.set('Cache-Control', 'no-store');
+            res.json({ equipo, partidos: lista });
         });
 
         // Cargamos las listas del formulario y el calendario.

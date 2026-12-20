@@ -50,10 +50,9 @@
                     [(ngModel)]="equipo" required>
 
               <option value="">Selecciona tu equipo</option>
-              <option>Atlético Recreo</option>
-              <option>Deportivo Cafetería</option>
-              <option>Real Patio</option>
-              <option>Rayo Biblioteca</option>
+              @for (nombre of equipos; track nombre) {
+                <option [value]="nombre">{{ nombre }}</option>
+              }
 
             </select>
           </div>
