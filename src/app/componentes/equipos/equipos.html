@@ -1,0 +1,83 @@
+<header class="cabecera">
+  <div class="container">
+    <h1>Equipos</h1>
+    <p class="mb-0">Elige una competición para ver los equipos que participan.</p>
+  </div>
+</header>
+
+<section class="container py-4">
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <label for="filtroEquipos" class="form-label">Competición</label>
+      <select class="form-select" id="filtroEquipos" [(ngModel)]="deporte">
+        <option value="futbol">Fútbol 7</option>
+        <option value="baloncesto">Baloncesto</option>
+        <option value="balonmano">Balonmano</option>
+        <option value="voleibol">Voleibol</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    @for (e of equipos; track e.nombre) {
+      @if (e.clave === deporte) {
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100 text-center">
+            <div class="card-body">
+              <div class="escudo" [style.backgroundColor]="e.color">{{ e.iniciales }}</div>
+              <h2 class="h6 mt-3">{{ e.nombre }}</h2>
+              <p class="small text-muted mb-1">{{ e.curso }} · {{ e.deporte }}</p>
+              <p class="small mb-3">Capitán: {{ e.capitan }}</p>
+              <button
+                class="btn btn-sm btn-outline-primary"
+                (click)="ficha = e"
+                data-bs-toggle="modal"
+                data-bs-target="#modalEquipo"
+              >
+                Ver equipo
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</section>
+<div class="modal fade" id="modalEquipo" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="tituloEquipo">{{ ficha.nombre }}</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Cerrar"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          <strong>Deporte:</strong> <span id="deporteEquipoModal">{{ ficha.deporte }}</span>
+        </p>
+        <p>
+          <strong>Curso:</strong> <span id="cursoEquipoModal">{{ ficha.curso }}</span>
+        </p>
+        <p>
+          <strong>Capitán:</strong> <span id="capitanEquipoModal">{{ ficha.capitan }}</span>
+        </p>
+        <p>
+          <strong>Entrenador:</strong>
+          <span id="entrenadorEquipoModal">{{ ficha.entrenador }}</span>
+        </p>
+        <p class="mb-0">
+          <strong>Jugadores:</strong><br /><span id="plantillaEquipoModal">{{
+            ficha.plantilla
+          }}</span>
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

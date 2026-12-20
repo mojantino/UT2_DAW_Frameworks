@@ -1,0 +1,322 @@
+<header class="hero">
+  <div class="container text-center text-white">
+    <h1 class="display-5 fw-bold">Liga Deportiva del Instituto</h1>
+    <p class="lead">Cuatro deportes, dieciséis equipos y una liga para todo el instituto.</p>
+    <a routerLink="/clasificaciones" class="btn btn-warning btn-lg me-2">Ver clasificaciones</a>
+    <button
+      type="button"
+      class="btn btn-outline-light btn-lg"
+      data-bs-toggle="modal"
+      data-bs-target="#modalInscripcion"
+    >
+      Inscribir mi equipo
+    </button>
+  </div>
+</header>
+
+<section class="container py-4">
+  <h2 class="titulo-seccion">Últimas noticias</h2>
+
+  <div id="carruselNoticias" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner rounded">
+      <div class="carousel-item active">
+        <div class="slide-noticia" style="background-color: #1f6fb2">
+          <div class="container text-center text-white">
+            <span class="badge bg-warning text-dark mb-2">Liga</span>
+            <h3>La liga arranca con cuatro deportes y dieciséis equipos</h3>
+            <p class="mb-3">
+              Fútbol, baloncesto, balonmano y voleibol empiezan el curso con más participación que
+              el año pasado.
+            </p>
+            <button
+              type="button"
+              class="btn btn-light btn-sm btn-noticia"
+              (click)="ficha = noticias[0]"
+              data-bs-toggle="modal"
+              data-bs-target="#modalNoticia"
+            >
+              Leer noticia completa
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="slide-noticia" style="background-color: #2f9e44">
+          <div class="container text-center text-white">
+            <span class="badge bg-warning text-dark mb-2">Fútbol 7</span>
+            <h3>El Atlético Recreo gana el derbi del patio</h3>
+            <p class="mb-3">
+              Un partido igualado que se decidió en los últimos minutos y que llenó la grada del
+              campo municipal.
+            </p>
+            <button
+              type="button"
+              class="btn btn-light btn-sm btn-noticia"
+              (click)="ficha = noticias[1]"
+              data-bs-toggle="modal"
+              data-bs-target="#modalNoticia"
+            >
+              Leer noticia completa
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="slide-noticia" style="background-color: #7048e8">
+          <div class="container text-center text-white">
+            <span class="badge bg-warning text-dark mb-2">Organización</span>
+            <h3>Nuevo horario de los partidos en el pabellón</h3>
+            <p class="mb-3">
+              Los encuentros de baloncesto y balonmano se adelantan media hora para que no coincidan
+              con la salida de clase.
+            </p>
+            <button
+              type="button"
+              class="btn btn-light btn-sm btn-noticia"
+              (click)="ficha = noticias[2]"
+              data-bs-toggle="modal"
+              data-bs-target="#modalNoticia"
+            >
+              Leer noticia completa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button
+      class="carousel-control-prev"
+      type="button"
+      data-bs-target="#carruselNoticias"
+      data-bs-slide="prev"
+      aria-label="Noticia anterior"
+    >
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button
+      class="carousel-control-next"
+      type="button"
+      data-bs-target="#carruselNoticias"
+      data-bs-slide="next"
+      aria-label="Noticia siguiente"
+    >
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <div class="text-end mt-2">
+    <span class="badge bg-secondary" id="contadorCarrusel">Noticia 1 de 3</span>
+  </div>
+</section>
+<!-- Cada tarjeta abre la clasificación de su deporte. -->
+<section class="container py-4">
+  <h2 class="titulo-seccion">Competiciones</h2>
+  <p class="text-muted">
+    Estas son las cuatro competiciones de este curso. Cada una tiene su propia clasificación.
+  </p>
+
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card card-competicion h-100">
+        <div class="card-body text-center">
+          <div class="emoji-competicion">⚽</div>
+          <h5 class="card-title">Fútbol 7</h5>
+          <p class="card-text small text-muted">
+            Dos tiempos de 25 minutos. Es el deporte que más gente reúne en la grada.
+          </p>
+          <p class="small mb-2">
+            <i class="bi bi-calendar3"></i> Sábados, 10:00<br /><i class="bi bi-geo-alt"></i> Campo
+            municipal<br /><i class="bi bi-people"></i> 4 equipos
+          </p>
+          <a
+            routerLink="/clasificaciones"
+            [queryParams]="{ deporte: 'futbol' }"
+            class="btn btn-sm btn-outline-primary"
+            >Ver clasificación</a
+          >
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card card-competicion h-100">
+        <div class="card-body text-center">
+          <div class="emoji-competicion">🏀</div>
+          <h5 class="card-title">Baloncesto</h5>
+          <p class="card-text small text-muted">
+            Cuatro tiempos de 8 minutos y formato de cinco contra cinco.
+          </p>
+          <p class="small mb-2">
+            <i class="bi bi-calendar3"></i> Viernes, 17:00<br /><i class="bi bi-geo-alt"></i>
+            Pabellón del instituto<br /><i class="bi bi-people"></i> 4 equipos
+          </p>
+          <a
+            routerLink="/clasificaciones"
+            [queryParams]="{ deporte: 'baloncesto' }"
+            class="btn btn-sm btn-outline-primary"
+            >Ver clasificación</a
+          >
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card card-competicion h-100">
+        <div class="card-body text-center">
+          <div class="emoji-competicion">🤾</div>
+          <h5 class="card-title">Balonmano</h5>
+          <p class="card-text small text-muted">
+            Siete jugadores por equipo y dos partes de 20 minutos.
+          </p>
+          <p class="small mb-2">
+            <i class="bi bi-calendar3"></i> Miércoles, 17:00<br /><i class="bi bi-geo-alt"></i>
+            Pabellón del instituto<br /><i class="bi bi-people"></i> 4 equipos
+          </p>
+          <a
+            routerLink="/clasificaciones"
+            [queryParams]="{ deporte: 'balonmano' }"
+            class="btn btn-sm btn-outline-primary"
+            >Ver clasificación</a
+          >
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card card-competicion h-100">
+        <div class="card-body text-center">
+          <div class="emoji-competicion">🏐</div>
+          <h5 class="card-title">Voleibol</h5>
+          <p class="card-text small text-muted">Partidos al mejor de tres sets de 15 puntos.</p>
+          <p class="small mb-2">
+            <i class="bi bi-calendar3"></i> Jueves, 18:00<br /><i class="bi bi-geo-alt"></i> Pista
+            cubierta<br /><i class="bi bi-people"></i> 4 equipos
+          </p>
+          <a
+            routerLink="/clasificaciones"
+            [queryParams]="{ deporte: 'voleibol' }"
+            class="btn btn-sm btn-outline-primary"
+            >Ver clasificación</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <h2 class="titulo-seccion">Cómo apuntarse</h2>
+      <p>
+        Para participar en la liga hay que seguir estos pasos. Las inscripciones se cierran el 30 de
+        noviembre.
+      </p>
+      <ol>
+        <li>Formar un equipo con al menos cinco personas del mismo curso.</li>
+        <li>Elegir un capitán que haga de delegado con la organización.</li>
+        <li>Rellenar el formulario de inscripción o pasar por conserjería.</li>
+        <li>Entregar la autorización firmada si eres menor de edad.</li>
+      </ol>
+      <div class="alert alert-warning">
+        <i class="bi bi-info-circle"></i> Quedan plazas en voleibol y balonmano. Fútbol y baloncesto
+        están completos.
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <h2 class="titulo-seccion">Mis partidos</h2>
+      <a routerLink="/acceso" class="btn btn-primary">Consultar mi calendario</a>
+    </div>
+  </div>
+</section>
+<div class="modal fade" id="modalNoticia" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="tituloNoticia">{{ ficha.titulo }}</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Cerrar"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted small" id="fechaNoticia">{{ ficha.fecha }}</p>
+        <p id="textoNoticia" style="white-space: pre-line">{{ ficha.texto }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalInscripcion" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Inscribir un equipo</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Cerrar"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <form id="formInscripcion" ngNativeValidate (ngSubmit)="inscribir()">
+        <p class="text-muted small mx-3 mt-2">
+          Formulario de práctica. No se envían datos al centro.
+        </p>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="nombreEquipo" class="form-label">Nombre del equipo</label>
+            <input type="text" class="form-control" id="nombreEquipo" required />
+            <div class="invalid-feedback">Escribe el nombre del equipo.</div>
+          </div>
+          <div class="mb-3">
+            <label for="deporteEquipo" class="form-label">Deporte</label>
+            <select class="form-select" id="deporteEquipo" required>
+              <option value="">Elige un deporte</option>
+              <option>Fútbol 7</option>
+              <option>Baloncesto</option>
+              <option>Balonmano</option>
+              <option>Voleibol</option>
+            </select>
+            <div class="invalid-feedback">Elige el deporte.</div>
+          </div>
+          <div class="mb-3">
+            <label for="cursoEquipo" class="form-label">Curso</label>
+            <input type="text" class="form-control" id="cursoEquipo" placeholder="3ºA" required />
+            <div class="invalid-feedback">Escribe el curso.</div>
+          </div>
+          <div class="mb-3">
+            <label for="emailEquipo" class="form-label">Correo de contacto</label>
+            <input type="email" class="form-control" id="emailEquipo" required />
+            <div class="invalid-feedback">Escribe un correo válido.</div>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="aceptoNormas" required />
+            <label class="form-check-label" for="aceptoNormas"
+              >He leído el reglamento de la liga</label
+            >
+            <div class="invalid-feedback">Tienes que aceptar el reglamento.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Enviar inscripción</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="toastInscripcion" class="toast" role="alert">
+    <div class="toast-header">
+      <strong class="me-auto">Liga Deportiva</strong>
+      <button type="button" class="btn-close" aria-label="Cerrar" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body" id="textoToast">
+      Inscripción de prueba completada. No se han enviado datos.
+    </div>
+  </div>
+</div>

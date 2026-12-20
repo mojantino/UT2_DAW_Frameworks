@@ -8,10 +8,28 @@ import { Usuario } from './componentes/usuario/usuario';
 import { Capitan } from './componentes/capitan/capitan';
 import { Arbitro } from './componentes/arbitro/arbitro';
 
-// Definimos las rutas de nuestra aplicación
-const routes: Routes = [
+import { Noticias } from './componentes/noticias/noticias';
+import { Equipos } from './componentes/equipos/equipos';
+import { Jugadores } from './componentes/jugadores/jugadores';
+import { Arbitros } from './componentes/arbitros/arbitros';
+import { Resultados } from './componentes/resultados/resultados';
+import { Clasificaciones } from './componentes/clasificaciones/clasificaciones';
+import { Contacto } from './componentes/contacto/contacto';
+import { Legal } from './componentes/legal/legal';
 
+const routes: Routes = [
   { path: '', component: Acceso },
+  { path: 'acceso', component: Acceso },
+
+  // Páginas de la primera tarea.
+  { path: 'inicio', component: Noticias },
+  { path: 'equipos', component: Equipos },
+  { path: 'jugadores', component: Jugadores },
+  { path: 'arbitros', component: Arbitros },
+  { path: 'resultados', component: Resultados },
+  { path: 'clasificaciones', component: Clasificaciones },
+  { path: 'contacto', component: Contacto },
+  { path: 'legal', component: Legal },
 
   { path: 'index_administrador', component: Administrador },
 
@@ -22,13 +40,16 @@ const routes: Routes = [
   { path: 'index_arbitro', component: Arbitro },
 
   // Si la dirección no existe volvemos al inicio
-  { path: '**', redirectTo: '' }
-
+  { path: '**', redirectTo: '' },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  imports: [
+    RouterModule.forRoot(routes, {
+      anchorScrolling: 'enabled',
+      scrollPositionRestoration: 'enabled',
+    }),
+  ],
+  exports: [RouterModule],
 })
-
 export class AppRoutingModule {}

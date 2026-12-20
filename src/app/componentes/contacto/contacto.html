@@ -1,0 +1,139 @@
+<header class="cabecera">
+  <div class="container">
+    <h1>Contacto</h1>
+    <p class="mb-0">Escríbenos si tienes alguna duda sobre la liga.</p>
+  </div>
+</header>
+
+<section class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <h4>Datos de contacto</h4>
+      <p class="mb-1"><i class="bi bi-envelope"></i> ligadeportiva&#64;ies-instituto.es</p>
+      <p class="mb-1"><i class="bi bi-telephone"></i> 951 23 45 67 (ext. 214)</p>
+      <p class="mb-1"><i class="bi bi-geo-alt"></i> Avda. de la Deporte, 12</p>
+      <p><i class="bi bi-clock"></i> Recreo y martes de 16:00 a 18:00</p>
+
+      <h4 class="mt-4">Preguntas frecuentes</h4>
+      <div class="accordion" id="faq">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#p1"
+            >
+              ¿Quién puede participar?
+            </button>
+          </h2>
+          <div id="p1" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">
+              Cualquier alumno o alumna del centro. Los equipos tienen que ser del mismo curso.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#p2"
+            >
+              ¿Cuánto cuesta inscribirse?
+            </button>
+          </h2>
+          <div id="p2" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">
+              Nada. Solo hay que traer balón propio o pedirlo al departamento de Educación Física.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#p3"
+            >
+              ¿Qué pasa si llueve?
+            </button>
+          </h2>
+          <div id="p3" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">
+              Los partidos de fútbol se pasan al pabellón o se aplazan a la semana siguiente.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#p4"
+            >
+              ¿Cómo se actualiza la clasificación?
+            </button>
+          </h2>
+          <div id="p4" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">
+              Con los resultados que manda el árbitro al terminar cada partido. Se publica los
+              lunes.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <h4>Formulario de contacto</h4>
+      <form #contacto id="formContacto" ngNativeValidate (ngSubmit)="enviar(contacto)">
+        <p class="text-muted small">Formulario de práctica. No se envían datos al centro.</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" required />
+            <div class="invalid-feedback">Escribe tu nombre.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label">Correo</label>
+            <input type="email" class="form-control" id="email" required />
+            <div class="invalid-feedback">Escribe un correo válido.</div>
+          </div>
+          <div class="col-12">
+            <label for="asunto" class="form-label">Asunto</label>
+            <select class="form-select" id="asunto" required>
+              <option value="">Elige un asunto</option>
+              <option>Inscripción</option>
+              <option>Resultados</option>
+              <option>Árbitros</option>
+              <option>Otros</option>
+            </select>
+            <div class="invalid-feedback">Elige un asunto.</div>
+          </div>
+          <div class="col-12">
+            <label for="mensaje" class="form-label">Mensaje</label>
+            <textarea class="form-control" id="mensaje" rows="5" required></textarea>
+            <div class="invalid-feedback">Escribe el mensaje.</div>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="toastContacto" class="toast" role="alert">
+    <div class="toast-header">
+      <strong class="me-auto">Liga Deportiva</strong>
+      <button type="button" class="btn-close" aria-label="Cerrar" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body">Mensaje de prueba completado. No se han enviado datos.</div>
+  </div>
+</div>

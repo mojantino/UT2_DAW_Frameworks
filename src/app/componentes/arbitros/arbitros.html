@@ -1,0 +1,67 @@
+<header class="cabecera">
+  <div class="container">
+    <h1>Árbitros</h1>
+    <p class="mb-0">El equipo de árbitros de la liga y su experiencia.</p>
+  </div>
+</header>
+
+<section class="container py-4">
+  <div class="row g-4">
+    @for (a of arbitros; track a.nombre) {
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card h-100 text-center">
+          <div class="card-body">
+            <div class="escudo bg-secondary"><i class="bi bi-person-badge"></i></div>
+            <h2 class="h6 mt-3">{{ a.nombre }}</h2>
+            <p class="small text-muted mb-1">{{ a.licencia }}</p>
+            <p class="small mb-3">
+              {{ a.experiencia }} temporadas · {{ a.partidos }} partidos<br />{{ a.deporte }}
+            </p>
+            <button
+              class="btn btn-sm btn-outline-primary"
+              (click)="ficha = a"
+              data-bs-toggle="modal"
+              data-bs-target="#modalArbitro"
+            >
+              Ver ficha
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+<div class="modal fade" id="modalArbitro" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="nombreArbitro">{{ ficha.nombre }}</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Cerrar"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          <strong>Licencia:</strong> <span id="licenciaArbitro">{{ ficha.licencia }}</span>
+        </p>
+        <p>
+          <strong>Deporte:</strong> <span id="deporteArbitro">{{ ficha.deporte }}</span>
+        </p>
+        <p>
+          <strong>Experiencia:</strong>
+          <span id="experienciaArbitro">{{ ficha.experiencia }} temporadas</span>
+        </p>
+        <p class="mb-0">
+          <strong>Partidos arbitrados:</strong>
+          <span id="partidosArbitro">{{ ficha.partidos }}</span>
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

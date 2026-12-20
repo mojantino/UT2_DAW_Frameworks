@@ -1,0 +1,307 @@
+<header class="cabecera">
+  <div class="container">
+    <h1>Clasificaciones</h1>
+    <p class="mb-0">
+      Clasificación de cada competición con los resultados de las jornadas jugadas.
+    </p>
+  </div>
+</header>
+
+<section class="container py-4">
+  <div class="row mb-4 align-items-end">
+    <div class="col-md-4">
+      <label for="filtroClasificacion" class="form-label">Competición</label>
+      <select class="form-select" id="filtroClasificacion" [(ngModel)]="deporte">
+        <option value="futbol">Fútbol 7</option>
+        <option value="baloncesto">Baloncesto</option>
+        <option value="balonmano">Balonmano</option>
+        <option value="voleibol">Voleibol</option>
+      </select>
+    </div>
+    <div class="col-md-8">
+      <p class="text-muted small mb-0">
+        Actualizada el 8 de noviembre de 2025 con los resultados de las dos primeras jornadas.
+      </p>
+    </div>
+  </div>
+  <div class="bloque-competicion" id="bloque-futbol" [hidden]="deporte !== 'futbol'">
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-sm tabla-clasificacion mb-0">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Equipo</th>
+              <th class="text-center">PJ</th>
+              <th class="text-center">PG</th>
+              <th class="text-center">PE</th>
+              <th class="text-center">PP</th>
+              <th class="text-center">GF</th>
+              <th class="text-center">GC</th>
+              <th class="text-center">PTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Atlético Recreo</td>
+              <td class="text-center">2</td>
+              <td class="text-center">2</td>
+              <td class="text-center">0</td>
+              <td class="text-center">0</td>
+              <td class="text-center">4</td>
+              <td class="text-center">1</td>
+              <td class="text-center"><strong>6</strong></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Deportivo Cafetería</td>
+              <td class="text-center">2</td>
+              <td class="text-center">1</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">3</td>
+              <td class="text-center">4</td>
+              <td class="text-center"><strong>3</strong></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Rayo Biblioteca</td>
+              <td class="text-center">2</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">1</td>
+              <td class="text-center">3</td>
+              <td class="text-center">4</td>
+              <td class="text-center"><strong>1</strong></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Real Patio</td>
+              <td class="text-center">2</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">1</td>
+              <td class="text-center">2</td>
+              <td class="text-center">3</td>
+              <td class="text-center"><strong>1</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small text-muted mt-2">
+      GF y GC son los goles a favor y en contra (en baloncesto y voleibol son puntos o sets).
+    </p>
+  </div>
+  <div class="bloque-competicion" id="bloque-baloncesto" [hidden]="deporte !== 'baloncesto'">
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-sm tabla-clasificacion mb-0">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Equipo</th>
+              <th class="text-center">PJ</th>
+              <th class="text-center">PG</th>
+              <th class="text-center">PE</th>
+              <th class="text-center">PP</th>
+              <th class="text-center">GF</th>
+              <th class="text-center">GC</th>
+              <th class="text-center">PTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Los Triples</td>
+              <td class="text-center">2</td>
+              <td class="text-center">2</td>
+              <td class="text-center">0</td>
+              <td class="text-center">0</td>
+              <td class="text-center">120</td>
+              <td class="text-center">104</td>
+              <td class="text-center"><strong>4</strong></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Rebote Real</td>
+              <td class="text-center">2</td>
+              <td class="text-center">1</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">108</td>
+              <td class="text-center">108</td>
+              <td class="text-center"><strong>2</strong></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Canasta Fácil</td>
+              <td class="text-center">2</td>
+              <td class="text-center">1</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">115</td>
+              <td class="text-center">119</td>
+              <td class="text-center"><strong>2</strong></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Bloqueo Directo</td>
+              <td class="text-center">2</td>
+              <td class="text-center">0</td>
+              <td class="text-center">0</td>
+              <td class="text-center">2</td>
+              <td class="text-center">97</td>
+              <td class="text-center">109</td>
+              <td class="text-center"><strong>0</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small text-muted mt-2">
+      GF y GC son los goles a favor y en contra (en baloncesto y voleibol son puntos o sets).
+    </p>
+  </div>
+  <div class="bloque-competicion" id="bloque-balonmano" [hidden]="deporte !== 'balonmano'">
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-sm tabla-clasificacion mb-0">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Equipo</th>
+              <th class="text-center">PJ</th>
+              <th class="text-center">PG</th>
+              <th class="text-center">PE</th>
+              <th class="text-center">PP</th>
+              <th class="text-center">GF</th>
+              <th class="text-center">GC</th>
+              <th class="text-center">PTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Contraataque</td>
+              <td class="text-center">2</td>
+              <td class="text-center">1</td>
+              <td class="text-center">1</td>
+              <td class="text-center">0</td>
+              <td class="text-center">43</td>
+              <td class="text-center">41</td>
+              <td class="text-center"><strong>4</strong></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Muro de Pabellón</td>
+              <td class="text-center">2</td>
+              <td class="text-center">1</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">45</td>
+              <td class="text-center">42</td>
+              <td class="text-center"><strong>3</strong></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Los Siete</td>
+              <td class="text-center">2</td>
+              <td class="text-center">1</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">43</td>
+              <td class="text-center">41</td>
+              <td class="text-center"><strong>3</strong></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Los Laterales</td>
+              <td class="text-center">2</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">1</td>
+              <td class="text-center">40</td>
+              <td class="text-center">47</td>
+              <td class="text-center"><strong>1</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small text-muted mt-2">
+      GF y GC son los goles a favor y en contra (en baloncesto y voleibol son puntos o sets).
+    </p>
+  </div>
+  <div class="bloque-competicion" id="bloque-voleibol" [hidden]="deporte !== 'voleibol'">
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-sm tabla-clasificacion mb-0">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Equipo</th>
+              <th class="text-center">PJ</th>
+              <th class="text-center">PG</th>
+              <th class="text-center">PE</th>
+              <th class="text-center">PP</th>
+              <th class="text-center">GF</th>
+              <th class="text-center">GC</th>
+              <th class="text-center">PTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Los Remates</td>
+              <td class="text-center">2</td>
+              <td class="text-center">2</td>
+              <td class="text-center">0</td>
+              <td class="text-center">0</td>
+              <td class="text-center">4</td>
+              <td class="text-center">1</td>
+              <td class="text-center"><strong>4</strong></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Saque Directo</td>
+              <td class="text-center">2</td>
+              <td class="text-center">1</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">3</td>
+              <td class="text-center">3</td>
+              <td class="text-center"><strong>2</strong></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Bloqueo Alto</td>
+              <td class="text-center">2</td>
+              <td class="text-center">1</td>
+              <td class="text-center">0</td>
+              <td class="text-center">1</td>
+              <td class="text-center">2</td>
+              <td class="text-center">2</td>
+              <td class="text-center"><strong>2</strong></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Los Líberos</td>
+              <td class="text-center">2</td>
+              <td class="text-center">0</td>
+              <td class="text-center">0</td>
+              <td class="text-center">2</td>
+              <td class="text-center">1</td>
+              <td class="text-center">4</td>
+              <td class="text-center"><strong>0</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small text-muted mt-2">
+      GF y GC son los goles a favor y en contra (en baloncesto y voleibol son puntos o sets).
+    </p>
+  </div>
+</section>

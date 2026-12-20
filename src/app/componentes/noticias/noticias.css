@@ -1,0 +1,22 @@
+.slide-noticia {
+  padding: 48px 12%;
+}
+
+@media (max-width: 767px) {
+  .hero .btn {
+    margin-top: 8px;
+  }
+
+  .slide-noticia {
+    padding: 30px 12px;
+    min-height: 360px;
+  }
+
+  /* En móvil las flechas quedan debajo del texto. */
+  .carousel-control-prev,
+  .carousel-control-next {
+    display: flex;
+    top: auto;
+    height: 44px;
+  }
+}

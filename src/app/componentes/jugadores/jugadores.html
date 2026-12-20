@@ -1,0 +1,106 @@
+<header class="cabecera">
+  <div class="container">
+    <h1>Jugadores</h1>
+    <p class="mb-0">Busca por nombre y pulsa en la ficha para ver las estadísticas.</p>
+  </div>
+</header>
+
+<section class="container py-4">
+  <div class="row mb-4">
+    <div class="col-md-5">
+      <label for="buscadorJugador" class="form-label">Buscar jugador</label>
+      <input
+        type="text"
+        class="form-control"
+        id="buscadorJugador"
+        [(ngModel)]="nombre"
+        (ngModelChange)="filtrar()"
+        placeholder="Escribe un nombre..."
+      />
+    </div>
+    <div class="col-md-4">
+      <label for="filtroJugadores" class="form-label">Competición</label>
+      <select
+        class="form-select"
+        id="filtroJugadores"
+        [(ngModel)]="deporte"
+        (ngModelChange)="filtrar()"
+      >
+        <option value="todas">Todas</option>
+        <option value="futbol">Fútbol 7</option>
+        <option value="baloncesto">Baloncesto</option>
+        <option value="balonmano">Balonmano</option>
+        <option value="voleibol">Voleibol</option>
+      </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+      <span class="text-muted small" id="contadorJugadores" aria-live="polite">
+        {{ visibles.length }} {{ visibles.length === 1 ? 'jugador' : 'jugadores' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="row g-2" id="listaJugadores">
+    @for (j of visibles; track j.nombre) {
+      <div class="col-12 col-md-6">
+        <div class="card">
+          <div class="card-body py-2 d-flex justify-content-between align-items-center gap-2">
+            <div>
+              <strong>{{ j.nombre }}</strong>
+              @if (j.capitan) {
+                <span class="badge bg-warning text-dark">Capitán</span>
+              }
+              <div class="small text-muted">{{ j.posicion }} · {{ j.equipo }} · {{ j.curso }}</div>
+            </div>
+            <button
+              class="btn btn-sm btn-outline-primary"
+              (click)="ficha = j"
+              data-bs-toggle="modal"
+              data-bs-target="#modalJugador"
+            >
+              Ficha
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+<div class="modal fade" id="modalJugador" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="nombreJugador">{{ ficha.nombre }}</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Cerrar"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          <strong>Equipo:</strong> <span id="equipoJugador">{{ ficha.equipo }}</span>
+        </p>
+        <p>
+          <strong>Posición:</strong> <span id="posicionJugador">{{ ficha.posicion }}</span>
+        </p>
+        <p>
+          <strong>Dorsal:</strong> <span id="dorsalJugador">{{ ficha.dorsal }}</span>
+        </p>
+        <p>
+          <strong>Curso:</strong> <span id="cursoJugador">{{ ficha.curso }}</span>
+        </p>
+        <p>
+          <strong>Competición:</strong> <span id="deporteJugador">{{ ficha.deporte }}</span>
+        </p>
+        <p class="mb-0">
+          <strong>Estadísticas:</strong><br /><span id="statsJugador">{{ ficha.stats }}</span>
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-xl navbar-dark navbar-liga">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/inicio" (click)="abierto = false"
+      ><i class="bi bi-trophy-fill"></i> Liga del Instituto</a
+    >
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      aria-controls="menu"
+      aria-label="Menú"
+      [attr.aria-expanded]="abierto"
+      (click)="abierto = !abierto"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu" [class.show]="abierto">
+      <ul class="navbar-nav ms-auto gap-lg-1 align-items-lg-center" (click)="abierto = false">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/inicio" routerLinkActive="active">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/equipos" routerLinkActive="active">Equipos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/resultados" routerLinkActive="active">Resultados</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/clasificaciones" routerLinkActive="active"
+            >Clasificaciones</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/jugadores" routerLinkActive="active">Jugadores</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/arbitros" routerLinkActive="active">Árbitros</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contacto" routerLinkActive="active">Contacto</a>
+        </li>
+        <li class="nav-item"><a class="btn btn-warning my-2" routerLink="/acceso">Acceder</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>

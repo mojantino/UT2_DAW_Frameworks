@@ -1,0 +1,376 @@
+<header class="cabecera">
+  <div class="container">
+    <h1>Resultados</h1>
+    <p class="mb-0">Archivo de la UT1 · Resultados de las primeras jornadas de 2025.</p>
+  </div>
+</header>
+
+<section class="container py-4">
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <label for="filtroResultados" class="form-label">Competición</label>
+      <select class="form-select" id="filtroResultados" [(ngModel)]="deporte">
+        <option value="futbol">Fútbol 7</option>
+        <option value="baloncesto">Baloncesto</option>
+        <option value="balonmano">Balonmano</option>
+        <option value="voleibol">Voleibol</option>
+      </select>
+    </div>
+  </div>
+  <div class="bloque-competicion" id="bloque-futbol" [hidden]="deporte !== 'futbol'">
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 1</strong>
+        <span class="text-muted small">04/10/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Atlético Recreo</td>
+              <td class="text-center"><span class="badge bg-dark">3 - 1</span></td>
+              <td>Deportivo Cafetería</td>
+            </tr>
+            <tr>
+              <td>Real Patio</td>
+              <td class="text-center"><span class="badge bg-dark">2 - 2</span></td>
+              <td>Rayo Biblioteca</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 2</strong>
+        <span class="text-muted small">18/10/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Atlético Recreo</td>
+              <td class="text-center"><span class="badge bg-dark">1 - 0</span></td>
+              <td>Real Patio</td>
+            </tr>
+            <tr>
+              <td>Deportivo Cafetería</td>
+              <td class="text-center"><span class="badge bg-dark">2 - 1</span></td>
+              <td>Rayo Biblioteca</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 3</strong>
+        <span class="text-muted small">08/11/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Atlético Recreo</td>
+              <td class="text-center"><span class="badge bg-secondary">Pendiente</span></td>
+              <td>Rayo Biblioteca</td>
+            </tr>
+            <tr>
+              <td>Deportivo Cafetería</td>
+              <td class="text-center"><span class="badge bg-secondary">Pendiente</span></td>
+              <td>Real Patio</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="bloque-competicion" id="bloque-baloncesto" [hidden]="deporte !== 'baloncesto'">
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 1</strong>
+        <span class="text-muted small">03/10/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Los Triples</td>
+              <td class="text-center"><span class="badge bg-dark">62 - 55</span></td>
+              <td>Canasta Fácil</td>
+            </tr>
+            <tr>
+              <td>Bloqueo Directo</td>
+              <td class="text-center"><span class="badge bg-dark">48 - 51</span></td>
+              <td>Rebote Real</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 2</strong>
+        <span class="text-muted small">17/10/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Los Triples</td>
+              <td class="text-center"><span class="badge bg-dark">58 - 49</span></td>
+              <td>Bloqueo Directo</td>
+            </tr>
+            <tr>
+              <td>Canasta Fácil</td>
+              <td class="text-center"><span class="badge bg-dark">60 - 57</span></td>
+              <td>Rebote Real</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 3</strong>
+        <span class="text-muted small">07/11/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Los Triples</td>
+              <td class="text-center"><span class="badge bg-secondary">Pendiente</span></td>
+              <td>Rebote Real</td>
+            </tr>
+            <tr>
+              <td>Canasta Fácil</td>
+              <td class="text-center"><span class="badge bg-secondary">Pendiente</span></td>
+              <td>Bloqueo Directo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="bloque-competicion" id="bloque-balonmano" [hidden]="deporte !== 'balonmano'">
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 1</strong>
+        <span class="text-muted small">01/10/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Los Siete</td>
+              <td class="text-center"><span class="badge bg-dark">24 - 20</span></td>
+              <td>Muro de Pabellón</td>
+            </tr>
+            <tr>
+              <td>Contraataque</td>
+              <td class="text-center"><span class="badge bg-dark">22 - 22</span></td>
+              <td>Los Laterales</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 2</strong>
+        <span class="text-muted small">15/10/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Los Siete</td>
+              <td class="text-center"><span class="badge bg-dark">19 - 21</span></td>
+              <td>Contraataque</td>
+            </tr>
+            <tr>
+              <td>Muro de Pabellón</td>
+              <td class="text-center"><span class="badge bg-dark">25 - 18</span></td>
+              <td>Los Laterales</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 3</strong>
+        <span class="text-muted small">05/11/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Los Siete</td>
+              <td class="text-center"><span class="badge bg-secondary">Pendiente</span></td>
+              <td>Los Laterales</td>
+            </tr>
+            <tr>
+              <td>Muro de Pabellón</td>
+              <td class="text-center"><span class="badge bg-secondary">Pendiente</span></td>
+              <td>Contraataque</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="bloque-competicion" id="bloque-voleibol" [hidden]="deporte !== 'voleibol'">
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 1</strong>
+        <span class="text-muted small">02/10/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Los Remates</td>
+              <td class="text-center"><span class="badge bg-dark">2 - 0</span></td>
+              <td>Bloqueo Alto</td>
+            </tr>
+            <tr>
+              <td>Saque Directo</td>
+              <td class="text-center"><span class="badge bg-dark">2 - 1</span></td>
+              <td>Los Líberos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 2</strong>
+        <span class="text-muted small">16/10/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Los Remates</td>
+              <td class="text-center"><span class="badge bg-dark">2 - 1</span></td>
+              <td>Saque Directo</td>
+            </tr>
+            <tr>
+              <td>Bloqueo Alto</td>
+              <td class="text-center"><span class="badge bg-dark">2 - 0</span></td>
+              <td>Los Líberos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <strong>Jornada 3</strong>
+        <span class="text-muted small">06/11/2025</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Local</th>
+              <th class="text-center">Resultado</th>
+              <th>Visitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Los Remates</td>
+              <td class="text-center"><span class="badge bg-secondary">Pendiente</span></td>
+              <td>Los Líberos</td>
+            </tr>
+            <tr>
+              <td>Bloqueo Alto</td>
+              <td class="text-center"><span class="badge bg-secondary">Pendiente</span></td>
+              <td>Saque Directo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
