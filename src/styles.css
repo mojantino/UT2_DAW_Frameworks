@@ -1,1 +1,185 @@
 /* You can add global styles to this file, and also import other style files */
+/* Estilos de la Liga Deportiva del Instituto */
+
+/* colores que uso en toda la web */
+body {
+    background-color: #f4f6f8;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+    color: #0d3b66;
+}
+
+/* barra de navegación */
+.navbar-liga {
+    background-color: #0d3b66;
+}
+
+.navbar-liga .navbar-brand {
+    font-weight: bold;
+}
+
+.navbar-liga .nav-link {
+    font-size: 0.9rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+.navbar-liga .nav-link.active {
+    border-bottom: 2px solid #ffc107;
+}
+
+/* el desplegable aparece con una animación */
+.dropdown-menu.show {
+    animation: aparecer 0.3s;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* portada */
+.hero {
+    background-color: #0d3b66;
+    padding: 70px 0;
+}
+
+.hero h1 {
+    color: white;
+}
+
+/* cabecera de las páginas interiores */
+.cabecera {
+    background-color: #14527f;
+    color: white;
+    padding: 30px 0;
+}
+
+.cabecera h1 {
+    color: white;
+    font-size: 2rem;
+}
+
+/* títulos de sección con una raya naranja debajo */
+.titulo-seccion {
+    font-size: 1.4rem;
+    border-bottom: 3px solid #f0a04b;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+/* tarjetas */
+.card {
+    border: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.card-competicion .emoji-competicion {
+    font-size: 2.5rem;
+}
+
+/* escudo redondo con las iniciales del equipo */
+.escudo {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin: 0 auto;
+}
+
+/* carrusel de noticias */
+.slide-noticia {
+    padding: 60px 15px;
+    min-height: 260px;
+}
+
+.slide-noticia h3 {
+    color: white;
+}
+
+/* botones con un poco de animación al pasar el ratón */
+.btn {
+    transition: transform 0.15s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* tablas */
+.tabla-clasificacion th {
+    background-color: #0d3b66;
+    color: white;
+}
+
+/* pie de página */
+.footer {
+    background-color: #0d3b66;
+    color: white;
+    padding: 35px 0 20px 0;
+}
+
+.footer h5 {
+    color: white;
+    font-size: 1rem;
+}
+
+.footer a {
+    color: #dbe7f1;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #ffc107;
+}
+
+/* en móvil el hero y los títulos se hacen más pequeños */
+@media (max-width: 767px) {
+    .hero {
+        padding: 45px 0;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .cabecera h1 {
+        font-size: 1.5rem;
+    }
+
+    .slide-noticia {
+        padding: 40px 10px;
+    }
+
+    /* en móvil las flechas del carrusel tapan el texto, así que las quito */
+    .carousel-control-prev,
+    .carousel-control-next {
+        display: none;
+    }
+}
+
+/* la clasificación se hace más pequeña para que quepa */
+@media (max-width: 575px) {
+    .tabla-clasificacion {
+        font-size: 0.8rem;
+    }
+}
