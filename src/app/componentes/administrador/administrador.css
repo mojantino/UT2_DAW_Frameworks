@@ -1,0 +1,17 @@
+/* El formulario se queda quieto al pasar el ratón. */
+.card:hover {
+  transform: none;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.table th {
+  background: #0d3b66;
+  color: white;
+}
+
+.btn:hover {
+  transform: none;
+}

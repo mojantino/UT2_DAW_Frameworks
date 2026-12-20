@@ -7,7 +7,7 @@ const bcrypt = require('bcryptjs');
 const app = express();
 const puerto = process.env.PORT;
 const session = require('express-session');
-
+const { ObjectId } = require('mongodb');
 // Permitimos la comunicación con Angular y el uso de JSON
 // Permitimos que Angular utilice la sesión
 app.use(cors({
@@ -121,6 +121,84 @@ async function iniciarServidor() {
       res.json(req.session.usuario);
 
       });
+      // Solo el administrador puede gestionar los partidos
+        function comprobarAdmin(req, res, next) {
+
+            if (!req.session.usuario || req.session.usuario.tipo !== 'admin') {
+                return res.status(403).json({
+                    mensaje: 'No tienes permiso para realizar esta acción'
+                });
+            }
+
+            next();
+        }
+
+        const partidos = db.collection('partidos');
+
+        // Cargamos las listas del formulario y el calendario.
+        app.get('/administrador', comprobarAdmin, async (req, res) => {
+            const equipos = await db.collection('equipos').find().toArray();
+            const arbitros = await db.collection('usuarios').distinct('usuario', { tipo: 'árbitro' });
+            const calendario = await partidos.find().sort({ fecha: 1 }).toArray();
+
+            res.json({ equipos, arbitros, partidos: calendario });
+        });
+
+        // El mismo formulario sirve para crear y editar.
+        app.post('/partidos', comprobarAdmin, async (req, res) => {
+            const { _id, deporte, local, visitante, arbitro, fecha, ubicacion, resultado = '' } = req.body || {};
+            const campos = [deporte, local, visitante, arbitro, fecha, ubicacion];
+
+            if (campos.some(campo => typeof campo !== 'string' || campo.trim() === '')) {
+                return res.status(400).json({ mensaje: 'Completa los campos obligatorios' });
+            }
+
+            if (local === visitante) {
+                return res.status(400).json({ mensaje: 'Selecciona dos equipos diferentes' });
+            }
+
+            // Comprobamos los equipos y el árbitro también en el servidor.
+            const cantidad = await db.collection('equipos').countDocuments({
+                deporte, nombre: { $in: [local, visitante] }
+            });
+            const juez = await db.collection('usuarios').findOne({ usuario: arbitro, tipo: 'árbitro' });
+
+            if (cantidad !== 2 || !juez) {
+                return res.status(400).json({ mensaje: 'Revisa los equipos y el árbitro' });
+            }
+
+            if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(fecha) || isNaN(Date.parse(fecha))) {
+                return res.status(400).json({ mensaje: 'Revisa la fecha y la hora' });
+            }
+
+            if (typeof resultado !== 'string' || (resultado && !/^\d{1,3}-\d{1,3}$/.test(resultado))) {
+                return res.status(400).json({ mensaje: 'Escribe el resultado con el formato 2-1' });
+            }
+
+            const partido = {
+                deporte, local, visitante, arbitro, fecha,
+                ubicacion: ubicacion.trim(),
+                resultado,
+                estado: resultado ? 'Finalizado' : 'Pendiente'
+            };
+
+            if (!_id) {
+                await partidos.insertOne(partido);
+                return res.status(201).json({ mensaje: 'Partido creado correctamente' });
+            }
+
+            // Al editar buscamos el partido por su identificador.
+            if (!ObjectId.isValid(_id)) {
+                return res.status(400).json({ mensaje: 'Identificador incorrecto' });
+            }
+
+            const cambio = await partidos.updateOne({ _id: new ObjectId(_id) }, { $set: partido });
+            if (!cambio.matchedCount) {
+                return res.status(404).json({ mensaje: 'No se encontró el partido' });
+            }
+            res.json({ mensaje: 'Partido modificado correctamente' });
+        });
+
         app.listen(puerto, () => {
             console.log('Servidor funcionando en el puerto ' + puerto);
         });

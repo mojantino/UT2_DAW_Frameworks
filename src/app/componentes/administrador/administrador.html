@@ -1,12 +1,119 @@
-<!-- Página del administrador -->
-<div class="container mt-5 text-center">
+<main class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="h2 mb-0"><i class="bi bi-trophy-fill"></i> Panel del administrador</h1>
+    <a routerLink="/" class="btn btn-outline-secondary">Volver al inicio</a>
+  </div>
 
-  <h1>Panel del administrador</h1>
+  @if (error) {
+    <p class="alert alert-danger" role="alert">{{ error }}</p>
+  }
+  @if (aviso) {
+    <p class="alert alert-success" role="status">{{ aviso }}</p>
+  }
 
-  <p>Desde aquí podrás gestionar los partidos de la liga.</p>
+  @if (autorizado) {
+    <!-- Usamos el mismo formulario para crear y modificar partidos. -->
+    <form class="card shadow-sm p-4" (ngSubmit)="guardarPartido()" ngNativeValidate>
+      <h2 class="h4 mb-3">{{ partido._id ? 'Modificar partido' : 'Crear partido' }}</h2>
 
-  <a routerLink="/" class="btn btn-danger">
-    Volver al inicio
-  </a>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="deporte" class="form-label">Deporte</label>
+          <select id="deporte" class="form-select" name="deporte" [(ngModel)]="partido.deporte"
+                  (change)="partido.local = ''; partido.visitante = ''" required>
+            <option value="">Selecciona un deporte</option>
+            @for (deporte of deportes; track deporte) {
+              <option>{{ deporte }}</option>
+            }
+          </select>
+        </div>
 
-</div>
+        <!-- Mostramos solo los equipos del deporte elegido. -->
+        <div class="col-md-4">
+          <label for="local" class="form-label">Equipo local</label>
+          <select id="local" class="form-select" name="local" [(ngModel)]="partido.local" required>
+            <option value="">Selecciona un equipo</option>
+            @for (equipo of equipos; track equipo._id) {
+              @if (equipo.deporte === partido.deporte) {
+                <option [value]="equipo.nombre">{{ equipo.nombre }}</option>
+              }
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="visitante" class="form-label">Equipo visitante</label>
+          <select id="visitante" class="form-select" name="visitante" [(ngModel)]="partido.visitante" required>
+            <option value="">Selecciona un equipo</option>
+            @for (equipo of equipos; track equipo._id) {
+              @if (equipo.deporte === partido.deporte) {
+                <option [value]="equipo.nombre">{{ equipo.nombre }}</option>
+              }
+            }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="arbitro" class="form-label">Árbitro</label>
+          <select id="arbitro" name="arbitro" class="form-select" [(ngModel)]="partido.arbitro" required>
+            <option value="">Selecciona un árbitro</option>
+            @for (arbitro of arbitros; track arbitro) {
+              <option>{{ arbitro }}</option>
+            }
+          </select>
+          @if (!arbitros.length) {
+            <small class="text-danger">Falta registrar una cuenta con el tipo árbitro.</small>
+          }
+        </div>
+        <div class="col-md-4">
+          <label for="fecha" class="form-label">Fecha y hora</label>
+          <input type="datetime-local" id="fecha" name="fecha" class="form-control"
+                 [(ngModel)]="partido.fecha" required>
+        </div>
+        <div class="col-md-4">
+          <label for="ubicacion" class="form-label">Ubicación</label>
+          <input id="ubicacion" name="ubicacion" class="form-control" placeholder="Campo municipal"
+                 [(ngModel)]="partido.ubicacion" required>
+        </div>
+        <div class="col-md-4">
+          <label for="resultado" class="form-label">Resultado (opcional)</label>
+          <input id="resultado" name="resultado" class="form-control" placeholder="Ejemplo: 2-1"
+                 [(ngModel)]="partido.resultado">
+        </div>
+      </div>
+      <div class="mt-4 d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn btn-primary" [disabled]="guardando || !arbitros.length">
+          {{ partido._id ? 'Guardar cambios' : 'Crear partido' }}
+        </button>
+        <button type="button" class="btn btn-outline-secondary" (click)="limpiarFormulario()">Cancelar</button>
+      </div>
+    </form>
+
+    <!-- Calendario ordenado por fecha -->
+    <h2 class="h4 mt-4">Partidos de la liga</h2>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Deporte</th><th>Local</th><th>Visitante</th><th>Árbitro</th>
+            <th>Fecha</th><th>Ubicación</th><th>Resultado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of partidos; track p._id) {
+            <tr>
+              <td>{{ p.deporte }}</td>
+              <td>{{ p.local }}</td>
+              <td>{{ p.visitante }}</td>
+              <td>{{ p.arbitro }}</td>
+              <td>{{ p.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ p.ubicacion }}</td>
+              <td>{{ p.resultado || p.estado }}</td>
+              <td><button class="btn btn-warning btn-sm" (click)="editarPartido(p)">Modificar</button></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="8" class="text-center py-3">Todavía no hay partidos.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</main>
