@@ -16,6 +16,15 @@ export class Partidos {
     return this.http.get<any>(this.url + '/partidos/usuario', { withCredentials: true });
   }
 
+  obtenerPartidosCapitan() {
+    return this.http.get<any>(this.url + '/partidos/capitan', { withCredentials: true });
+  }
+
+  enviarResultado(id: string, resultado: string) {
+    return this.http.post<{ mensaje: string }>(this.url + '/partidos/resultado',
+      { id, resultado }, { withCredentials: true });
+  }
+
   obtenerDatos() {
     return this.http.get<any>(this.url + '/administrador', { withCredentials: true });
   }

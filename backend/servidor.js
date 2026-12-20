@@ -8,6 +8,8 @@ const app = express();
 const puerto = process.env.PORT;
 const session = require('express-session');
 const { ObjectId } = require('mongodb');
+// Los horarios del instituto se guardan en hora peninsular.
+process.env.TZ = 'Europe/Madrid';
 // Permitimos la comunicación con Angular y el uso de JSON
 // Permitimos que Angular utilice la sesión
 app.use(cors({
@@ -152,7 +154,8 @@ async function iniciarServidor() {
                 return res.status(403).json({ mensaje: 'Inicia sesión como árbitro para ver tus partidos.' });
             }
 
-            const lista = await partidos.find({ arbitro: usuario.usuario }).sort({ fecha: 1 }).toArray();
+            const lista = await partidos.find({ arbitro: usuario.usuario })
+                .project({ propuestaLocal: 0, propuestaVisitante: 0 }).sort({ fecha: 1 }).toArray();
             res.set('Cache-Control', 'no-store');
             res.json(lista);
         });
@@ -167,10 +170,79 @@ async function iniciarServidor() {
             const equipo = usuario.equipo;
             const lista = await partidos.find({
                 $or: [{ local: equipo }, { visitante: equipo }]
-            }).sort({ fecha: 1 }).toArray();
+            }).project({ propuestaLocal: 0, propuestaVisitante: 0 }).sort({ fecha: 1 }).toArray();
 
             res.set('Cache-Control', 'no-store');
             res.json({ equipo, partidos: lista });
+        });
+
+        // Cada capitán ve su propuesta y los partidos de su equipo.
+        app.get('/partidos/capitan', async (req, res) => {
+            const usuario = req.session.usuario;
+            if (!usuario || usuario.tipo !== 'capitán' || !usuario.equipo) {
+                return res.status(403).json({ mensaje: 'Inicia sesión como capitán.' });
+            }
+
+            const equipo = usuario.equipo;
+            const lista = await partidos.find({
+                $or: [{ local: equipo }, { visitante: equipo }]
+            }).sort({ fecha: 1 }).toArray();
+
+            for (const p of lista) {
+                p.miPropuesta = p.local === equipo ? p.propuestaLocal : p.propuestaVisitante;
+                p.jugado = new Date(p.fecha) < new Date();
+                delete p.propuestaLocal;
+                delete p.propuestaVisitante;
+            }
+            res.set('Cache-Control', 'no-store');
+            res.json({ equipo, partidos: lista });
+        });
+
+        app.post('/partidos/resultado', async (req, res) => {
+            const usuario = req.session.usuario;
+            if (!usuario || usuario.tipo !== 'capitán' || !usuario.equipo) {
+                return res.status(403).json({ mensaje: 'Solo pueden enviar resultados los capitanes.' });
+            }
+
+            const { id, resultado } = req.body || {};
+            if (!ObjectId.isValid(id) || typeof resultado !== 'string' || !/^\d{1,3}-\d{1,3}$/.test(resultado)) {
+                return res.status(400).json({ mensaje: 'Escribe el marcador en formato 2-1.' });
+            }
+
+            const _id = new ObjectId(id);
+            const partido = await partidos.findOne({ _id });
+            if (!partido || (usuario.equipo !== partido.local && usuario.equipo !== partido.visitante)) {
+                return res.status(403).json({ mensaje: 'Este partido no es de tu equipo.' });
+            }
+            if (!(new Date(partido.fecha) < new Date())) {
+                return res.status(400).json({ mensaje: 'Todavía no ha pasado la fecha del partido.' });
+            }
+
+            // Cada equipo puede enviar el marcador una sola vez.
+            const campo = usuario.equipo === partido.local ? 'propuestaLocal' : 'propuestaVisitante';
+            const { local, visitante, fecha } = partido;
+            const marcador = resultado.split('-').map(Number).join('-');
+            const filtro = { _id, local, visitante, fecha, estado: 'Pendiente', [campo]: null };
+            const actualizado = await partidos.findOneAndUpdate(
+                filtro, { $set: { [campo]: marcador } }, { returnDocument: 'after' }
+            );
+            if (!actualizado) {
+                return res.status(409).json({ mensaje: 'El partido ha cambiado o ya has enviado tu resultado.' });
+            }
+
+            // Esperamos al otro capitán antes de dar el resultado por válido.
+            const { propuestaLocal, propuestaVisitante } = actualizado;
+            if (!propuestaLocal || !propuestaVisitante) {
+                return res.json({ mensaje: 'Resultado enviado. Falta el otro capitán.' });
+            }
+
+            const coinciden = propuestaLocal === propuestaVisitante;
+            const estado = coinciden ? 'Finalizado' : 'En revisión';
+            await partidos.updateOne(
+                { _id, estado: 'Pendiente', propuestaLocal, propuestaVisitante },
+                { $set: { estado, resultado: coinciden ? marcador : '' } }
+            );
+            res.json({ mensaje: coinciden ? 'Resultado confirmado.' : 'El administrador revisará el partido.' });
         });
 
         // Cargamos las listas del formulario y el calendario.
@@ -230,7 +302,22 @@ async function iniciarServidor() {
                 return res.status(400).json({ mensaje: 'Identificador incorrecto' });
             }
 
-            const cambio = await partidos.updateOne({ _id: new ObjectId(_id) }, { $set: partido });
+            const anterior = await partidos.findOne({ _id: new ObjectId(_id) });
+            if (!anterior) {
+                return res.status(404).json({ mensaje: 'No se encontró el partido' });
+            }
+
+            // Cambiar la pista o el árbitro no borra los marcadores enviados.
+            const mismoPartido = anterior.local === local && anterior.visitante === visitante &&
+                anterior.fecha === fecha && anterior.deporte === deporte;
+            if (mismoPartido && !resultado && !anterior.resultado) {
+                delete partido.estado;
+                delete partido.resultado;
+            } else {
+                partido.propuestaLocal = null;
+                partido.propuestaVisitante = null;
+            }
+            const cambio = await partidos.updateOne({ _id: anterior._id }, { $set: partido });
             if (!cambio.matchedCount) {
                 return res.status(404).json({ mensaje: 'No se encontró el partido' });
             }

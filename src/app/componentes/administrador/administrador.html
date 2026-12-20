@@ -74,9 +74,12 @@
                  [(ngModel)]="partido.ubicacion" required>
         </div>
         <div class="col-md-4">
-          <label for="resultado" class="form-label">Resultado (opcional)</label>
+          <label for="resultado" class="form-label">Resultado {{ partido.estado === 'En revisión' ? 'definitivo' : '(opcional)' }}</label>
           <input id="resultado" name="resultado" class="form-control" placeholder="Ejemplo: 2-1"
                  [(ngModel)]="partido.resultado">
+          @if (partido.estado === 'En revisión') {
+            <small>Local propuso {{ partido.propuestaLocal }} y visitante {{ partido.propuestaVisitante }}.</small>
+          }
         </div>
       </div>
       <div class="mt-4 d-flex gap-2 flex-wrap">
@@ -106,7 +109,15 @@
               <td>{{ p.arbitro }}</td>
               <td>{{ p.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
               <td>{{ p.ubicacion }}</td>
-              <td>{{ p.resultado || p.estado }}</td>
+              <td>
+                @if (p.estado === 'En revisión') {
+                  <span class="badge text-bg-warning">En revisión</span>
+                  <div>Local: {{ p.propuestaLocal }}</div>
+                  <div>Visitante: {{ p.propuestaVisitante }}</div>
+                } @else {
+                  {{ p.resultado || p.estado }}
+                }
+              </td>
               <td><button class="btn btn-warning btn-sm" (click)="editarPartido(p)">Modificar</button></td>
             </tr>
           } @empty {
