@@ -34,7 +34,10 @@ export class Usuarios {
       contrasena: encodeURIComponent(contrasena)
     };
 
-    return this.http.get<any>(this.url + '/login', { headers });
+    return this.http.get<any>(this.url + '/login', {
+      headers,
+      withCredentials: true
+    });
 
   }
 }

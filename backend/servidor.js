@@ -6,9 +6,21 @@ const bcrypt = require('bcryptjs');
 // Creamos el servidor
 const app = express();
 const puerto = process.env.PORT;
+const session = require('express-session');
 
 // Permitimos la comunicación con Angular y el uso de JSON
-app.use(cors({ origin: 'http://localhost:4200' }));
+// Permitimos que Angular utilice la sesión
+app.use(cors({
+    origin: 'http://localhost:4200',
+    credentials: true
+}));
+
+// Guardamos la sesión del usuario
+app.use(session({
+    secret: process.env.SESION,
+    resave: false,
+    saveUninitialized: false
+}));
 app.use(express.json());
 
 // Conectamos con MongoDB y arrancamos el servidor
@@ -97,13 +109,16 @@ async function iniciarServidor() {
               });
           }
 
-          // Devolvemos los datos necesarios
-          res.set('Cache-Control', 'no-store');
-          res.json({
-              usuario: datos.usuario,
-              tipo: datos.tipo,
-              equipo: datos.equipo
-          });
+          // Guardamos los datos del usuario que ha iniciado sesión
+      req.session.usuario = {
+          usuario: datos.usuario,
+          tipo: datos.tipo,
+          equipo: datos.equipo
+      };
+
+      // Enviamos los datos a Angular
+      res.set('Cache-Control', 'no-store');
+      res.json(req.session.usuario);
 
       });
         app.listen(puerto, () => {

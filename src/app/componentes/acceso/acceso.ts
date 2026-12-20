@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Usuarios } from '../../servicios/usuarios';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-acceso',
   standalone: false,
@@ -7,7 +8,7 @@ import { Usuarios } from '../../servicios/usuarios';
   templateUrl: './acceso.html',
 })
 export class Acceso {
-  constructor(private usuarios: Usuarios) {}
+  constructor(private usuarios: Usuarios, private router: Router) {}
   // Creamos nuestras dos variables  para el inicio de sesion
   usuario="";
   contrasena=""
@@ -85,8 +86,31 @@ this.usuarios.registrarUsuario(
 this.usuarios.iniciarSesion(this.usuario, this.contrasena).subscribe({
 
   next: (datos) => {
-    alert('Bienvenido ' + datos.usuario);
-  },
+
+  // Redirigimos al usuario según el tipo de cuenta
+  if (datos.tipo === 'admin') {
+
+    this.router.navigate(['/index_administrador']);
+
+  } else if (datos.tipo === 'normal') {
+
+    this.router.navigate(['/index_usuario']);
+
+  } else if (datos.tipo === 'capitán') {
+
+    this.router.navigate(['/index_capitan']);
+
+  } else if (datos.tipo === 'árbitro') {
+
+    this.router.navigate(['/index_arbitro']);
+
+  } else {
+
+    alert('Tipo de usuario desconocido');
+
+  }
+
+},
 
   error: (error) => {
     if (error.status === 401) {
