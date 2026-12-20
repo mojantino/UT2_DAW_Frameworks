@@ -135,6 +135,18 @@ async function iniciarServidor() {
 
         const partidos = db.collection('partidos');
 
+        // Usamos el nombre de la sesión para buscar los partidos del árbitro.
+        app.get('/partidos/arbitro', async (req, res) => {
+            const usuario = req.session.usuario;
+            if (!usuario || usuario.tipo !== 'árbitro') {
+                return res.status(403).json({ mensaje: 'Inicia sesión como árbitro para ver tus partidos.' });
+            }
+
+            const lista = await partidos.find({ arbitro: usuario.usuario }).sort({ fecha: 1 }).toArray();
+            res.set('Cache-Control', 'no-store');
+            res.json(lista);
+        });
+
         // Cargamos las listas del formulario y el calendario.
         app.get('/administrador', comprobarAdmin, async (req, res) => {
             const equipos = await db.collection('equipos').find().toArray();

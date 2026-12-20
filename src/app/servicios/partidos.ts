@@ -7,7 +7,11 @@ export class Partidos {
 
   constructor(private http: HttpClient) {}
 
-  // Mandamos la cookie para que el servidor reconozca al administrador.
+  // La cookie identifica a quien ha iniciado sesión.
+  obtenerPartidosArbitro() {
+    return this.http.get<any[]>(this.url + '/partidos/arbitro', { withCredentials: true });
+  }
+
   obtenerDatos() {
     return this.http.get<any>(this.url + '/administrador', { withCredentials: true });
   }
