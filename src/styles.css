@@ -175,8 +175,12 @@ h1, h2, h3, h4, h5 {
     .carousel-control-next {
         display: none;
     }
-}
 
+}
+    /* Evitamos que el formulario se mueva al pasar el ratón */
+    .card:hover {
+        transform: none;
+    }
 /* la clasificación se hace más pequeña para que quepa */
 @media (max-width: 575px) {
     .tabla-clasificacion {
