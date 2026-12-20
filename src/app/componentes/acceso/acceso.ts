@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-
+import { Usuarios } from '../../servicios/usuarios';
 @Component({
   selector: 'app-acceso',
   standalone: false,
@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
   templateUrl: './acceso.html',
 })
 export class Acceso {
-
+  constructor(private usuarios: Usuarios) {}
   // Creamos nuestras dos variables  para el inicio de sesion
   usuario="";
   contrasena=""
@@ -45,7 +45,39 @@ enviarFormulario() {
       return;
     }
 
-    alert('Formulario de registro preparado');
+    // Enviamos los datos al servidor
+this.usuarios.registrarUsuario(
+  this.usuario,
+  this.contrasena,
+  this.equipo
+).subscribe({
+
+  next: (respuesta) => {
+
+    alert(respuesta.mensaje);
+
+    // Limpiamos los campos después del registro
+    this.usuario = '';
+    this.contrasena = '';
+    this.confirmarContrasena = '';
+    this.equipo = '';
+
+    // Volvemos al inicio de sesión
+    this.registro = false;
+
+  },
+
+  error: (error) => {
+
+    if (error.status === 0) {
+      alert('No se puede conectar con el servidor');
+    } else {
+      alert(error.error.mensaje);
+    }
+
+  }
+
+});
 
   } else {
 

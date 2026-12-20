@@ -2,7 +2,7 @@
 const express = require('express');
 const cors = require('cors');
 const conectarBD = require('./conexion');
-
+const bcrypt = require('bcryptjs');
 // Creamos el servidor
 const app = express();
 const puerto = process.env.PORT;
@@ -16,7 +16,71 @@ async function iniciarServidor() {
 
     try {
         const db = await conectarBD();
+        // No permitimos nombres de usuario repetidos
+      await db.collection('usuarios').createIndex(
+          { usuario: 1 },
+          { unique: true }
+      );
+      // Recibimos los datos del formulario de registro
+      app.post('/registro', async (req, res) => {
 
+          try {
+
+              const usuario = req.body.usuario;
+              const contrasena = req.body.contrasena;
+              const equipo = req.body.equipo;
+
+              // Comprobamos que no falten datos
+              if (typeof usuario !== 'string' || usuario.trim() === '' ||
+                  typeof contrasena !== 'string' || contrasena === '' ||
+                  typeof equipo !== 'string' || equipo.trim() === '') {
+
+                  return res.status(400).json({
+                      mensaje: 'Todos los campos son obligatorios'
+                  });
+              }
+
+              // Comprobamos la longitud de la contraseña
+              if (contrasena.length < 8 || bcrypt.truncates(contrasena)) {
+                  return res.status(400).json({
+                      mensaje: 'La contraseña debe tener al menos 8 caracteres y no superar 72 bytes'
+                  });
+              }
+
+              // Protegemos la contraseña antes de guardarla
+              const contrasenaProtegida = await bcrypt.hash(contrasena, 10);
+
+              // Preparamos los datos del nuevo usuario
+              const nuevoUsuario = {
+                  usuario: usuario.trim(),
+                  contrasena: contrasenaProtegida,
+                  equipo: equipo,
+                  tipo: 'normal'
+              };
+
+              // Guardamos el usuario en MongoDB
+              await db.collection('usuarios').insertOne(nuevoUsuario);
+
+              res.status(201).json({
+                  mensaje: 'Usuario registrado correctamente'
+              });
+
+          } catch (error) {
+
+              // MongoDB avisa si el nombre ya está registrado
+              if (error.code === 11000) {
+                  return res.status(409).json({
+                      mensaje: 'El nombre de usuario ya existe'
+                  });
+              }
+
+              res.status(500).json({
+                  mensaje: 'Error al registrar el usuario'
+              });
+
+          }
+
+      });
         app.listen(puerto, () => {
             console.log('Servidor funcionando en el puerto ' + puerto);
         });
